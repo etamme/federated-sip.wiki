@@ -1,8 +1,10 @@
 download and install rtpengine
 
-`yum install iptables-devel kernel-devel kernel-headers
-yum install "kernel-devel-uname-r == $(uname -r)"
-cd /usr/local/src
+`yum install iptables-devel kernel-devel kernel-headers`
+
+`yum install "kernel-devel-uname-r == $(uname -r)"`
+
+`cd /usr/local/src
 git clone https://github.com/sipwise/rtpengine.git
 cd /usr/local/src/rtpengine/daemon && make
 cp rtpengine /usr/local/bin/
