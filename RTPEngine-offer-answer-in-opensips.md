@@ -21,7 +21,7 @@ To detect if a UAS is DTLS capable, we do the same check, but when they register
 
 Now for each branch, we must check the attribute avp, so you must have a branch route for processing rtpengine handling.
 
-      branch_route[rtpengine] {
+    branch_route[rtpengine] {
       $var(branch_log)="branch[" + $T_branch_idx + "]                 :";
       # set a branch flag based on the attribute avp
       if( $(avp(attr)[$T_branch_idx]) == "websocket" ) {
