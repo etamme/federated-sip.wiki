@@ -63,7 +63,7 @@ Now for each branch, we must check the attribute avp, so you must have a branch 
 
 Likewise, we must process all responses individually in reply route.
 
-onreply_route["reply"] {
+    onreply_route["reply"] {
       $var(reply_log)="onreply_route             :";
       xlog("L_INFO","$var(reply_log) $cs: $rs: response\n");
       xlog("L_INFO","$var(reply_log) $cs: $rs: message flags: $mf\n");
