@@ -60,3 +60,40 @@ Now for each branch, we must check the attribute avp, so you must have a branch 
         }
       }
     }
+
+Likewise, we must process all responses individually in reply route.
+
+onreply_route["reply"] {
+      $var(reply_log)="onreply_route             :";
+      xlog("L_INFO","$var(reply_log) $cs: $rs: response\n");
+      xlog("L_INFO","$var(reply_log) $cs: $rs: message flags: $mf\n");
+      xlog("L_INFO","$var(reply_log) $cs: $rs: branch flags: $bf\n");
+
+      # rtp proxying for responses
+      if ( has_body("application/sdp") ) {
+        # set rtpengine flags based on whether uac or uas are websockets
+        if (isflagset(uac_ws) && isbflagset(uas_ws)) {
+          $var(rtpengine_flags) = "ICE=force-relay DTLS=passive";
+          xlog("L_INFO","$var(reply_log) $cs: $rs: uac and uas are both websockets\n");
+        }
+        else if (isflagset(uac_ws) && !isbflagset(uas_ws)) {
+          $var(rtpengine_flags) = "UDP/TLS/RTP/SAVPF ICE=force";
+          xlog("L_INFO","$var(reply_log) $cs: $rs: uac is ws uas is not\n");
+        }
+        else if (!isflagset(uac_ws) && isbflagset(uas_ws)) {
+          $var(rtpengine_flags) = "RTP/AVP replace-session-connection replace-origin ICE=remove";
+          xlog("L_INFO","$var(reply_log) $cs: $rs: uas is ws uac is not\n");
+        }
+        else if (!isflagset(uac_ws) && !isbflagset(uas_ws)) {
+          $var(rtpengine_flags) = "RTP/AVP replace-session-connection replace-origin ICE=remove";
+          xlog("L_INFO","$var(reply_log) $cs: $rs: neither uac or uas are websocket\n");
+        }
+
+        if ( $rs=="183" ) {
+          xlog("L_INFO","$var(reply_log) $cs: $rs: rtpengine offer $var(rtpengine_flags)\n");
+          rtpengine_offer("$var(rtpengine_flags)");
+        } else if ( $rs=="200" ) {
+          xlog("L_INFO","$var(reply_log) $cs: $rs: rtpengine answer $var(rtpengine_flags)\n");
+          rtpengine_answer("$var(rtpengine_flags)");
+        }
+      }
