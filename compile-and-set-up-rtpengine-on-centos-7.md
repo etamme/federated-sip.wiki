@@ -1,13 +1,13 @@
 download and install rtpengine
 
-`yum install iptables-devel kernel-devel kernel-headers`
-`yum install "kernel-devel-uname-r == $(uname -r)"`
-`cd /usr/local/src`
-`git clone https://github.com/sipwise/rtpengine.git`
-`cd /usr/local/src/rtpengine/daemon && make`
-`cp rtpengine /usr/local/bin/`
-`cd /usr/local/src/rtpengine/kernel-module && make && insmod xt_RTPENGINE.ko`
-`cd /usr/local/src/rtpengine/iptables-extension && make && cp libxt_RTPENGINE.so /lib64/xtables/`
+`yum install iptables-devel kernel-devel kernel-headers
+yum install "kernel-devel-uname-r == $(uname -r)"
+cd /usr/local/src
+git clone https://github.com/sipwise/rtpengine.git
+cd /usr/local/src/rtpengine/daemon && make
+cp rtpengine /usr/local/bin/
+cd /usr/local/src/rtpengine/kernel-module && make && insmod xt_RTPENGINE.ko
+cd /usr/local/src/rtpengine/iptables-extension && make && cp libxt_RTPENGINE.so /lib64/xtables/`
 
 start rtpengine stand alone wtih the following command
 
