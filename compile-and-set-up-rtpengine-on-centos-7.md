@@ -13,12 +13,12 @@ download and install rtpengine
 
 start rtpengine stand alone wtih the following command
 
-`/usr/local/bin/rtpengine --interface xxx.xxx.xxx.xxx --listen-ng xxx.xxx.xxx.xxx:60000 -f -m 50000 -M 55000 -E -L 7`
+    /usr/local/bin/rtpengine --interface xxx.xxx.xxx.xxx --listen-ng xxx.xxx.xxx.xxx:60000 -f -m 50000 -M 55000 -E -L 7
 
 systemd setup for rtpengine
 
-`cd /usr/local/src`
-`git clone https://github.com/etamme/federated-sip.git`
-`cd federated-sip/scripts`
-`cp rtpengine.sysconfig /etc/sysconfig/rtpengine`
-`cp rtpengine.service /etc/systemd/system/`
+    cd /usr/local/src
+    git clone https://github.com/etamme/federated-sip.git
+    cd federated-sip/scripts
+    cp rtpengine.sysconfig /etc/sysconfig/rtpengine
+    cp rtpengine.service /etc/systemd/system/
