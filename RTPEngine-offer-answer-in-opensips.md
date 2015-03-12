@@ -11,10 +11,10 @@ To detect if a UAC is a DTLS capable user agent, we look for the ws, or wss tran
 
 To detect if a UAS is DTLS capable, we do the same check, but when they register.  We then set an attribute AVP which is restored on lookup().
 
-`# If the client is using websocket (webrtc) and save the attribute for detection later on location lookup
-if ( isflagset(uac_ws) ) {
-$avp(attr)="websocket";
-}`
+    # If the client is using websocket (webrtc) and save the attribute for detection later on location lookup
+    if ( isflagset(uac_ws) ) {
+      $avp(attr)="websocket";
+    }
 
 Now for each branch, we must check the attribute avp, so you must have a branch route for processing rtpengine handling.
 
