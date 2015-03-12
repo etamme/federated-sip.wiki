@@ -4,10 +4,10 @@ We need to know if the UAC is DTLS capabe, if the UAS is DTLS capable, and what 
 
 To detect if a UAC is a DTLS capable user agent, we look for the ws, or wss transport in its Via header, then set a flag:
 
-` # Detect if UAC is websockets client and set flag for later processing
-if ($(hdr(Via){via.transport}{s.tolower}) == "ws" || $(hdr(Via){via.transport}{s.tolower}) == "wss") {
-setflag(uac_ws);
-}`
+    # Detect if UAC is websockets client and set flag for later processing
+    if ($(hdr(Via){via.transport}{s.tolower}) == "ws" || $(hdr(Via){via.transport}{s.tolower}) == "wss") {
+      setflag(uac_ws);
+    }
 
 To detect if a UAS is DTLS capable, we do the same check, but when they register.  We then set an attribute AVP which is restored on lookup().
 
