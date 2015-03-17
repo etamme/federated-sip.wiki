@@ -1,6 +1,6 @@
 download and install rtpengine
 
-`yum install iptables-devel kernel-devel kernel-headers`
+`yum install iptables-devel kernel-devel kernel-headers xmlrpc-c-devel`
 
 `yum install "kernel-devel-uname-r == $(uname -r)"`
 
